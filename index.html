@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Xpose | EXIF Анализатор</title>
     
     <script src="https://cdn.jsdelivr.net/npm/exifreader@4.14.0/dist/exif-reader.js"></script>
@@ -25,17 +25,24 @@
             background-color: var(--bg);
             color: var(--text);
             margin: 0;
-            padding: 20px;
+            padding: 40px 20px;
             display: flex;
             flex-direction: column;
             align-items: center;
             min-height: 100vh;
         }
-        .container { width: 100%; max-width: 500px; margin-top: 20px; }
-        
-        .header { text-align: center; margin-bottom: 20px; }
-        .header h1 { margin: 0 0 5px 0; font-size: 28px; letter-spacing: 1px; }
-        .header p { margin: 0; color: var(--text-muted); font-size: 14px; }
+        .container { width: 100%; max-width: 1200px; margin-top: 20px; }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+        .col-left, .col-right { min-width: 0; }
+
+        .header { text-align: center; margin-bottom: 40px; }
+        .header h1 { margin: 0 0 8px 0; font-size: 42px; letter-spacing: 1px; }
+        .header p { margin: 0; color: var(--text-muted); font-size: 16px; }
 
         svg { display: inline-block; vertical-align: middle; }
 
@@ -57,31 +64,31 @@
         .reset-btn:hover { background: #2a2f3a; color: var(--text); }
 
         .upload-area {
-            border: 2px dashed var(--border); border-radius: 12px; padding: 40px 20px;
+            border: 2px dashed var(--border); border-radius: 12px; padding: 60px 20px;
             text-align: center; cursor: pointer; transition: all 0.3s;
             background: var(--card-bg); margin-bottom: 20px; display: block;
         }
         .upload-area:hover { border-color: var(--accent); background: rgba(0, 230, 118, 0.05); }
-        .upload-area svg { width: 48px; height: 48px; fill: var(--text-muted); margin-bottom: 12px; }
-        .upload-area p { margin: 0; color: var(--text-muted); font-size: 15px; font-weight: 500;}
+        .upload-area svg { width: 56px; height: 56px; fill: var(--text-muted); margin-bottom: 12px; }
+        .upload-area p { margin: 0; color: var(--text-muted); font-size: 16px; font-weight: 500;}
         input[type="file"] { display: none; }
 
         .image-preview {
-            width: 100%; max-height: 250px; object-fit: contain; border-radius: 12px;
+            width: 100%; max-height: 380px; object-fit: contain; border-radius: 12px;
             margin-bottom: 20px; display: none; filter: brightness(0.8);
             border: 1px solid var(--border); background: #000;
         }
 
         #map {
-            height: 250px; width: 100%; border-radius: 12px; margin-bottom: 20px;
+            height: 400px; width: 100%; border-radius: 12px; margin-bottom: 20px;
             border: 1px solid var(--border); display: none; z-index: 1; background: #000;
+            cursor: crosshair;
         }
         
         .dark-map .leaflet-tile-pane {
             filter: invert(100%) hue-rotate(180deg) brightness(90%) contrast(90%);
         }
 
-        /* Кастомная пульсирующая капля (без белой точки) */
         .pulse-pin {
             width: 24px; height: 24px;
             background: var(--red);
@@ -90,6 +97,7 @@
             position: absolute; bottom: 0; left: 3px;
             border: 2px solid #fff;
             animation: pulse-pin 1.5s infinite alternate;
+            pointer-events: none;
         }
         
         @keyframes pulse-pin {
@@ -100,15 +108,15 @@
 
         .data-container {
             display: none; background: var(--card-bg); border: 1px solid var(--border);
-            border-radius: 12px; padding: 20px; margin-bottom: 20px; animation: fadeIn 0.5s ease;
+            border-radius: 12px; padding: 24px; margin-bottom: 20px; animation: fadeIn 0.5s ease;
         }
         .data-row {
-            display: flex; justify-content: space-between; align-items: center; padding: 12px 0;
+            display: flex; justify-content: space-between; align-items: center; padding: 14px 0;
             border-bottom: 1px solid var(--border); font-size: 14px;
         }
         .data-row:last-child { border-bottom: none; }
         .data-label { color: var(--text-muted); font-weight: 500; }
-        .data-value { color: var(--accent); font-weight: bold; text-align: right; max-width: 65%; word-break: break-all; font-family: monospace; font-size: 15px;}
+        .data-value { color: var(--accent); font-weight: bold; text-align: right; max-width: 60%; word-break: break-all; font-family: monospace; font-size: 15px;}
         
         .copy-coords { cursor: pointer; color: #ffcc00; text-decoration: underline; text-decoration-style: dotted; transition: color 0.2s;}
         .copy-coords:hover { color: #fff; }
@@ -116,26 +124,26 @@
         .gmaps-btn {
             display: flex; align-items: center; justify-content: center; gap: 8px;
             margin-top: 15px; color: var(--info); font-size: 13px; text-decoration: none;
-            border: 1px solid var(--info); padding: 10px; border-radius: 8px;
+            border: 1px solid var(--info); padding: 12px; border-radius: 8px;
             font-weight: 600; transition: all 0.3s;
         }
         .gmaps-btn:hover { background: rgba(34, 211, 238, 0.1); }
 
         .instructions {
             display: none; background: var(--card-bg); border: 1px solid var(--border);
-            border-radius: 12px; padding: 20px; margin-bottom: 20px; animation: fadeIn 0.5s ease;
+            border-radius: 12px; padding: 24px; margin-bottom: 20px; animation: fadeIn 0.5s ease;
         }
         
         .instr-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-        .instr-header h3 { margin: 0; font-size: 16px; color: var(--text); }
+        .instr-header h3 { margin: 0; font-size: 18px; color: var(--text); }
         
-        .instructions p { font-size: 13.5px; color: var(--text-muted); margin: 0 0 15px 0; line-height: 1.5; }
-        .search-desc { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; display: block; font-style: italic;}
+        .instructions p { font-size: 14px; color: var(--text-muted); margin: 0 0 15px 0; line-height: 1.6; }
+        .search-desc { font-size: 12.5px; color: var(--text-muted); margin-bottom: 10px; display: block; font-style: italic;}
         
         .osint-hints { list-style: none; padding: 0; margin: 15px 0 0 0; }
         .osint-hints li { 
             display: flex; align-items: flex-start; gap: 10px; 
-            font-size: 13px; color: var(--text-muted); padding: 8px 0; 
+            font-size: 13.5px; color: var(--text-muted); padding: 10px 0; 
             border-bottom: 1px dashed var(--border); 
         }
         .osint-hints li:last-child { border-bottom: none; }
@@ -161,7 +169,30 @@
 
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-        .footer { margin-top: auto; font-size: 12px; color: var(--text-muted); text-align: center; padding-top: 20px;}
+        .footer { margin-top: 40px; font-size: 12.5px; color: var(--text-muted); text-align: center; padding-top: 20px;}
+
+        /* ============ ДЕСКТОПНАЯ ВЕРСИЯ ============ */
+        @media (min-width: 900px) {
+            body { padding: 40px; }
+            .layout {
+                grid-template-columns: 1.1fr 0.9fr;
+                gap: 32px;
+                align-items: start;
+            }
+            .col-right {
+                position: sticky;
+                top: 40px;
+            }
+            .search-links { grid-template-columns: 1fr 1fr; }
+            .upload-area { padding: 80px 20px; }
+            .data-container, .instructions { margin-bottom: 24px; }
+        }
+
+        @media (min-width: 1440px) {
+            .header h1 { font-size: 48px; }
+            .image-preview { max-height: 460px; }
+            #map { height: 460px; }
+        }
     </style>
 </head>
 <body>
@@ -172,85 +203,93 @@
             <p>Анализ скрытых метаданных фотографий</p>
         </div>
 
-        <button class="action-btn" id="demoBtn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-            Попробовать на примере
-        </button>
+        <div class="layout">
+            <!-- ЛЕВАЯ КОЛОНКА: загрузка, превью, карта -->
+            <div class="col-left">
+                <button class="action-btn" id="demoBtn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                    Попробовать на примере
+                </button>
 
-        <label for="fileInput" class="upload-area" id="uploadArea">
-            <svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
-            <p>Нажмите, чтобы выбрать фото</p>
-        </label>
-        <input type="file" id="fileInput" accept="image/*">
+                <label for="fileInput" class="upload-area" id="uploadArea">
+                    <svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
+                    <p>Нажмите, чтобы выбрать фото</p>
+                </label>
+                <input type="file" id="fileInput" accept="image/*">
 
-        <img id="imagePreview" class="image-preview" alt="Preview">
-        <div id="map" class="dark-map"></div>
+                <img id="imagePreview" class="image-preview" alt="Preview">
+                <div id="map" class="dark-map"></div>
 
-        <div class="error-msg" id="errorMsg"></div>
+                <button class="action-btn reset-btn" id="resetBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+                    Загрузить другое фото
+                </button>
+            </div>
 
-        <div class="data-container" id="dataContainer">
-            <div class="data-row">
-                <span class="data-label">Устройство</span>
-                <span class="data-value" id="resDevice">-</span>
-            </div>
-            <div class="data-row">
-                <span class="data-label">Дата съемки</span>
-                <span class="data-value" id="resDate">-</span>
-            </div>
-            <div class="data-row">
-                <span class="data-label">Разрешение</span>
-                <span class="data-value" id="resRes">-</span>
-            </div>
-            <div class="data-row">
-                <span class="data-label">GPS Координаты</span>
-                <span class="data-value">
-                    <span id="resCoords" class="copy-coords" onclick="copyCoordinates()">-</span>
-                </span>
-            </div>
-            <div id="gmapsContainer" style="display:none;">
-                <a href="#" id="gmapsLink" class="gmaps-btn" target="_blank">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                    Открыть в Google Maps
-                </a>
+            <!-- ПРАВАЯ КОЛОНКА: данные и инструкции -->
+            <div class="col-right">
+                <div class="error-msg" id="errorMsg"></div>
+
+                <div class="data-container" id="dataContainer">
+                    <div class="data-row">
+                        <span class="data-label">Устройство</span>
+                        <span class="data-value" id="resDevice">-</span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">Дата съемки</span>
+                        <span class="data-value" id="resDate">-</span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">Разрешение</span>
+                        <span class="data-value" id="resRes">-</span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">GPS Координаты</span>
+                        <span class="data-value">
+                            <span id="resCoords" class="copy-coords" onclick="copyCoordinates()">-</span>
+                        </span>
+                    </div>
+                    <div id="gmapsContainer" style="display:none;">
+                        <a href="#" id="gmapsLink" class="gmaps-btn" target="_blank">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            Открыть в Google Maps
+                        </a>
+                    </div>
+                </div>
+
+                <div class="instructions" id="instructions">
+                    <div class="instr-header">
+                        <svg id="instrIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <h3 id="instrTitle">Анализ</h3>
+                    </div>
+                    <p id="instrText">Проверка завершена.</p>
+                    
+                    <span class="search-desc">Сохраните фото в галерею и загрузите на один из сервисов для поиска первоисточника:</span>
+                    <div class="search-links">
+                        <a href="https://yandex.ru/images/" class="search-btn" target="_blank">
+                            Яндекс <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                        </a>
+                        <a href="https://lens.google.com/" class="search-btn" target="_blank">
+                            Google Lens <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                        </a>
+                        <a href="https://tineye.com/" class="search-btn" target="_blank">
+                            TinEye <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                        </a>
+                        <a href="https://www.bing.com/visualsearch" class="search-btn" target="_blank">
+                            Bing Visual <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                        </a>
+                    </div>
+
+                    <ul class="osint-hints" id="osintHints" style="display:none;">
+                        <li><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Язык вывесок и надписей на фото</li>
+                        <li><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Формат и цвет номеров машин</li>
+                        <li><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Длина теней (время суток и стороны света)</li>
+                        <li><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Архитектура зданий и растительность</li>
+                        <li><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Отражения в стеклах или лужах</li>
+                    </ul>
+                </div>
             </div>
         </div>
-
-        <div class="instructions" id="instructions">
-            <div class="instr-header">
-                <svg id="instrIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                <h3 id="instrTitle">Анализ</h3>
-            </div>
-            <p id="instrText">Проверка завершена.</p>
-            
-            <span class="search-desc">Сохраните фото в галерею и загрузите на один из сервисов для поиска первоисточника:</span>
-            <div class="search-links">
-                <a href="https://yandex.ru/images/" class="search-btn" target="_blank">
-                    Яндекс <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                </a>
-                <a href="https://lens.google.com/" class="search-btn" target="_blank">
-                    Google Lens <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                </a>
-                <a href="https://tineye.com/" class="search-btn" target="_blank">
-                    TinEye <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                </a>
-                <a href="https://www.bing.com/visualsearch" class="search-btn" target="_blank">
-                    Bing Visual <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                </a>
-            </div>
-
-            <ul class="osint-hints" id="osintHints" style="display:none;">
-                <li><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Язык вывесок и надписей на фото</li>
-                <li><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Формат и цвет номеров машин</li>
-                <li><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Длина теней (время суток и стороны света)</li>
-                <li><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Архитектура зданий и растительность</li>
-                <li><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Отражения в стеклах или лужах</li>
-            </ul>
-        </div>
-
-        <button class="action-btn reset-btn" id="resetBtn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
-            Загрузить другое фото
-        </button>
 
         <div class="footer">
             Данные не отправляются на сервер.<br>Анализ происходит локально в браузере.
@@ -283,8 +322,16 @@
                 if (!map) {
                     map = L.map('map').setView([lat, lon], 13);
                     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                        attribution: '© OpenStreetMap'
+                        attribution: '© OpenStreetMap',
+                        maxZoom: 19
                     }).addTo(map);
+
+                    // Приближение карты по клику: клик по карте зумит на +1 уровень
+                    // с центрированием на точке клика (макс. 18).
+                    map.on('click', function(e) {
+                        const targetZoom = Math.min(map.getZoom() + 1, 18);
+                        map.setView(e.latlng, targetZoom);
+                    });
                 } else {
                     map.setView([lat, lon], 13);
                 }
@@ -344,114 +391,4 @@
                         currentLon = tags.GPSLongitude ? tags.GPSLongitude.description : null;
 
                         let deviceName = model;
-                        if (model && !model.toLowerCase().includes(make.toLowerCase())) {
-                            deviceName = `${make} ${model}`;
-                        } else if (!model && make !== "Неизвестно") {
-                            deviceName = make;
-                        }
-                        if (deviceName === "") deviceName = "Неизвестно";
-
-                        document.getElementById('resDevice').textContent = deviceName;
-                        document.getElementById('resDate').textContent = date;
-                        document.getElementById('resRes').textContent = `${this.naturalWidth}x${this.naturalHeight}`;
-
-                        if (currentLat && currentLon) {
-                            document.getElementById('resCoords').textContent = `${currentLat}, ${currentLon}`;
-                            document.getElementById('resCoords').style.color = "#ffcc00";
-                            
-                            showMap(currentLat, currentLon);
-                            document.getElementById('gmapsLink').href = `https://www.google.com/maps?q=${currentLat},${currentLon}`;
-                            gmapsContainer.style.display = 'block';
-                            
-                            instrIcon.outerHTML = '<svg id="instrIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>';
-                            
-                            document.getElementById('instrTitle').textContent = "Место найдено";
-                            document.getElementById('instrText').textContent = "Координаты извлечены из метаданных. Ты можешь скопировать их или открыть в Google Maps.";
-                            
-                            osintHints.style.display = 'none';
-                            
-                        } else {
-                            document.getElementById('resCoords').textContent = "Нет данных";
-                            document.getElementById('resCoords').style.color = "var(--text-muted)";
-                            
-                            if (make === "Неизвестно" && date === "Нет данных") {
-                                errorMsg.innerHTML = '<b><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg> Метаданные не найдены</b>Скорее всего, это скриншот или фото из соцсети (Telegram, VK, Instagram удаляют EXIF).';
-                                errorMsg.style.display = 'block';
-                            }
-                            
-                            instrIcon.outerHTML = '<svg id="instrIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>';
-                            
-                            document.getElementById('instrTitle').textContent = "Как найти место без метаданных?";
-                            document.getElementById('instrText').textContent = "Загрузи фото в поисковики ниже, чтобы найти оригинал, или обрати внимание на детали:";
-                            
-                            osintHints.style.display = 'block';
-                        }
-
-                        dataContainer.style.display = 'block';
-                        instructions.style.display = 'block';
-                        resetBtn.style.display = 'flex';
-
-                    }).catch(error => {
-                        document.getElementById('resDevice').textContent = "Нет данных";
-                        document.getElementById('resDate').textContent = "Нет данных";
-                        document.getElementById('resRes').textContent = `${this.naturalWidth}x${this.naturalHeight}`;
-                        document.getElementById('resCoords').textContent = "Нет данных";
-                        document.getElementById('resCoords').style.color = "var(--text-muted)";
-                        
-                        dataContainer.style.display = 'block';
-                        instructions.style.display = 'block';
-                        resetBtn.style.display = 'flex';
-
-                        errorMsg.innerHTML = '<b><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg> Файл не содержит EXIF-данных</b>Это скриншот или очищенное фото.';
-                        errorMsg.style.display = 'block';
-                        
-                        instrIcon.outerHTML = '<svg id="instrIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>';
-                        
-                        document.getElementById('instrTitle').textContent = "Как найти место без метаданных?";
-                        document.getElementById('instrText').textContent = "Загрузи фото в поисковики ниже, чтобы найти оригинал, или обрати внимание на детали:";
-                        
-                        osintHints.style.display = 'block';
-                    });
-                };
-            };
-            reader.readAsDataURL(file);
-        }
-
-        fileInput.addEventListener('change', function(e) {
-            const file = e.target.files[0];
-            if (file) processFile(file);
-        });
-
-        demoBtn.addEventListener('click', async function() {
-            demoBtn.textContent = "Загрузка...";
-            try {
-                const response = await fetch('https://raw.githubusercontent.com/ianare/exif-samples/master/jpg/gps/DSCN0010.jpg');
-                const blob = await response.blob();
-                const file = new File([blob], "demo.jpg", { type: "image/jpeg" });
-                processFile(file);
-                demoBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg> Попробовать на примере';
-            } catch (error) {
-                alert("Не удалось загрузить демо-фото. Проверьте интернет.");
-                demoBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg> Попробовать на примере';
-            }
-        });
-
-        resetBtn.addEventListener('click', function() {
-            fileInput.value = '';
-            imagePreview.style.display = 'none';
-            imagePreview.src = '';
-            
-            dataContainer.style.display = 'none';
-            instructions.style.display = 'none';
-            errorMsg.style.display = 'none';
-            mapContainer.style.display = 'none';
-            resetBtn.style.display = 'none';
-            
-            uploadArea.style.display = 'block';
-            demoBtn.style.display = 'flex';
-            
-            instrIcon.outerHTML = '<svg id="instrIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>';
-        });
-    </script>
-</body>
-                                                                                                                                                                         </html>
+                        if (model && !model.toLowerCase
